@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+
+# Media assets excluded from repository
+public/assets/videos/
+public/assets/thumbnails/
+public/assets/shorts/
+public/assets/avatars/

@@ -1,0 +1,353 @@
+/* ==========================================================================
+   YouTube Memberships Destination Page
+   Emblem Header + Filter Chips + Creator Tier Carousels + Members Video Rows
+   ========================================================================== */
+
+.mem-main {
+  padding-bottom: 64px;
+}
+
+.mem-root {
+  max-width: 1332px;
+  margin: 0 auto;
+  padding: 20px var(--feed-inline-padding) 0;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Memberships Header + Subtitle + Filter Chips Strip
+   -------------------------------------------------------------------------- */
+
+.mem-page-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.mem-emblem {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #ff1744 0%, #d80027 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mem-page-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  color: var(--yt-text-primary);
+}
+
+.mem-subtitle {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--yt-text-secondary);
+}
+
+.mem-learn-btn {
+  color: var(--yt-blue);
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.mem-learn-btn:hover {
+  text-decoration: underline;
+}
+
+.mem-chips-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  min-width: 0;
+}
+
+.mem-chips-scroller {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 4px 0;
+  width: 100%;
+}
+
+.mem-chips-bar .mem-shelf-arrow {
+  top: 50%;
+  width: 34px;
+  height: 34px;
+}
+
+.mem-chips-bar .mem-shelf-arrow.next {
+  right: 0;
+}
+
+.mem-chips-bar .mem-shelf-arrow.prev {
+  left: 0;
+}
+
+.mem-chips-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mem-chips-scroller,
+  .mem-shelf-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Horizontal Scrollable Shelves (Creator Cards & Members-Only Videos)
+   -------------------------------------------------------------------------- */
+
+.mem-shelf {
+  margin-bottom: 32px;
+}
+
+.mem-shelf-heading {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--yt-text-primary);
+}
+
+.mem-shelf-viewport {
+  position: relative;
+}
+
+.mem-shelf-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 2px 0 4px;
+}
+
+.mem-shelf-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Creator Membership Tier Cards (8 across on 1536px desktop) */
+.mem-creator-card {
+  flex: 0 0 calc((100% - 84px) / 8);
+  min-width: 148px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #212121;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.mem-creator-card:hover {
+  background-color: #2a2a2a;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.mem-creator-banner {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  overflow: hidden;
+  background-color: #161616;
+}
+
+.mem-creator-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(14px) brightness(0.62);
+  transform: scale(1.25);
+  display: block;
+}
+
+.mem-creator-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(33, 33, 33, 0.92) 100%);
+}
+
+.mem-creator-avatar-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: -54px;
+  width: 72px;
+  height: 72px;
+}
+
+.mem-creator-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background-color: #272727;
+  border: 2px solid rgba(33, 33, 33, 0.8);
+}
+
+.mem-creator-badge {
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #212121;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mem-creator-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mem-creator-body {
+  padding: 12px 10px 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.mem-creator-name {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  color: var(--yt-text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mem-creator-price {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--yt-text-secondary);
+}
+
+/* Members-only 5-across video cards */
+.mem-video-track {
+  gap: 16px;
+}
+
+.mem-video-track .video-card {
+  flex: 0 0 calc((100% - 64px) / 5);
+  min-width: 210px;
+  scroll-snap-align: start;
+}
+
+.mem-video-track .video-meta {
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.mem-video-track .video-title {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.mem-video-track .video-byline {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Scroll arrows shared across chips & shelves */
+.mem-shelf-arrow {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #212121;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--yt-text-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  transition: background-color 120ms ease;
+}
+
+.mem-shelf-arrow:hover {
+  background-color: #3f3f3f;
+}
+
+.mem-shelf-arrow.prev {
+  left: -12px;
+}
+
+.mem-shelf-arrow.next {
+  right: -12px;
+}
+
+.mem-shelf-arrow[hidden] {
+  display: none;
+}
+
+/* Learn More Dialog */
+.mem-learn-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background-color: var(--yt-bg-elevated);
+  color: var(--yt-text-primary);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+}
+
+.mem-learn-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.mem-learn-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mem-learn-copy {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--yt-text-secondary);
+}
+
+.mem-learn-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .mem-creator-card {
+    flex: 0 0 144px;
+    min-width: 144px;
+  }
+}

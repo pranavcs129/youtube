@@ -1,0 +1,734 @@
+/* ==========================================================================
+   YouTube Desktop Settings Page — Matches all 8 reference tabs
+   ========================================================================== */
+
+:root {
+  --st-link: #8ba8ff;
+  --st-link-hover: #adc1ff;
+  --st-toggle-track-off: #5f5f5f;
+  --st-toggle-thumb-off: #e0e0e0;
+  --st-toggle-track-on: rgba(154, 173, 255, 0.36);
+  --st-toggle-thumb-on: #9eb4ff;
+  --st-checkbox-on: #9eb4ff;
+  --st-divider: rgba(255, 255, 255, 0.14);
+  --st-sidebar-active: #3a3a3a;
+  --st-sidebar-width: 240px;
+}
+
+.settings-page {
+  background-color: var(--yt-bg);
+  color: var(--yt-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Left Settings Sidebar
+   -------------------------------------------------------------------------- */
+
+.settings-sidebar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  width: var(--st-sidebar-width);
+  padding: 16px 12px 24px;
+  background-color: var(--yt-bg);
+  overflow-y: auto;
+  z-index: var(--z-sidebar);
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.settings-sidebar-heading {
+  margin: 4px 0 18px;
+  padding: 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: #b5b5b5;
+}
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-nav-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--yt-text-primary);
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.settings-nav-btn:hover {
+  background-color: var(--yt-surface-subtle);
+}
+
+.settings-nav-btn.is-active {
+  background-color: var(--st-sidebar-active);
+  font-weight: 500;
+}
+
+.settings-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  background-color: rgba(0, 0, 0, 0.58);
+}
+
+.settings-scrim[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Main Settings Content Container
+   -------------------------------------------------------------------------- */
+
+.settings-main {
+  margin-top: var(--header-height);
+  margin-left: var(--st-sidebar-width);
+  min-height: calc(100vh - var(--header-height));
+  padding: 28px 48px 96px;
+}
+
+.settings-panel {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto 0 36px;
+}
+
+/* Eyebrow + Title + Illustration Header */
+.st-eyebrow {
+  margin: 0 0 42px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--yt-text-primary);
+}
+
+.st-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 82px;
+}
+
+.st-hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.st-hero-title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.015em;
+  color: var(--yt-text-primary);
+}
+
+.st-hero-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #d4d4d4;
+}
+
+.st-hero-subtitle + .st-hero-subtitle {
+  margin-top: 4px;
+}
+
+.st-hero-illustration {
+  flex-shrink: 0;
+  margin-top: -36px;
+  margin-right: 12px;
+  line-height: 0;
+}
+
+.st-hero-illustration svg,
+.st-hero-illustration img {
+  width: 176px;
+  height: auto;
+  display: block;
+}
+
+.st-divider {
+  height: 1px;
+  margin: 22px 0 28px;
+  border: 0;
+  background-color: var(--st-divider);
+}
+
+.st-divider.compact {
+  margin: 28px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Section Blocks & 2-Column Rows
+   -------------------------------------------------------------------------- */
+
+.st-section-head {
+  margin-bottom: 24px;
+}
+
+.st-section-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--yt-text-primary);
+}
+
+.st-section-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: #d0d0d0;
+}
+
+.st-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.st-row:last-child {
+  margin-bottom: 0;
+}
+
+.st-row-label {
+  width: 188px;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--yt-text-primary);
+  padding-top: 2px;
+}
+
+.st-row-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.st-row-control.tight {
+  gap: 6px;
+}
+
+.st-row-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Links */
+.st-link {
+  color: var(--st-link);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.st-link.inline {
+  font-size: inherit;
+  font-weight: 400;
+  display: inline;
+}
+
+.st-link:hover {
+  color: var(--st-link-hover);
+  text-decoration: underline;
+}
+
+.st-helper {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #d0d0d0;
+}
+
+.st-helper.small {
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.st-link-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Account channel card */
+.st-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.st-channel-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.st-channel-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--yt-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Signature YouTube Periwinkle Toggle Switch (track + overlapping thumb)
+   -------------------------------------------------------------------------- */
+
+.st-toggle-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.st-toggle-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 36px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background-color: var(--st-toggle-track-off);
+  flex-shrink: 0;
+  transition: background-color 150ms ease;
+}
+
+.st-toggle-thumb {
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--st-toggle-thumb-off);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease;
+}
+
+.st-toggle-item[aria-checked="true"] .st-toggle-switch {
+  background-color: var(--st-toggle-track-on);
+}
+
+.st-toggle-item[aria-checked="true"] .st-toggle-thumb {
+  background-color: var(--st-toggle-thumb-on);
+  transform: translateX(16px);
+}
+
+.st-toggle-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.st-toggle-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--yt-text-primary);
+}
+
+.st-toggle-desc {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 19px;
+  color: #cfcfcf;
+}
+
+.st-toggle-item:focus-visible .st-toggle-switch {
+  outline: 2px solid var(--st-link);
+  outline-offset: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   Checkbox (Playback > Info cards)
+   -------------------------------------------------------------------------- */
+
+.st-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.st-checkbox-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #d4d4d4;
+}
+
+.st-checkbox-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  border: 2px solid #9a9a9a;
+  color: #0f0f0f;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.st-checkbox-btn[aria-checked="true"] .st-checkbox-box {
+  background-color: var(--st-checkbox-on);
+  border-color: var(--st-checkbox-on);
+}
+
+.st-checkbox-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #aaaaaa;
+}
+
+.st-checkbox-help svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Email Language Select Box (Notifications bottom)
+   -------------------------------------------------------------------------- */
+
+.st-subhead {
+  margin: 28px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yt-text-primary);
+}
+
+.st-select-wrap {
+  position: relative;
+  width: min(312px, 100%);
+  padding: 8px 40px 10px 14px;
+  background-color: #2c2c2c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-select-label {
+  font-size: 12px;
+  color: #aaaaaa;
+}
+
+.st-select {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--yt-text-primary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.st-select option {
+  background-color: #282828;
+  color: #f1f1f1;
+}
+
+.st-select:focus {
+  outline: none;
+}
+
+.st-select-chevron {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  pointer-events: none;
+  color: #d0d0d0;
+}
+
+/* --------------------------------------------------------------------------
+   Outlined Pill Buttons (Connected apps, Billing, Copy)
+   -------------------------------------------------------------------------- */
+
+.st-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 112px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--st-link);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.st-outline-btn:hover {
+  background-color: rgba(139, 168, 255, 0.14);
+  border-color: rgba(139, 168, 255, 0.45);
+}
+
+.st-outline-btn.is-connected {
+  color: #f1f1f1;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Connected Apps List */
+.st-apps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 8px;
+}
+
+.st-app-row {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.st-app-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-app-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.st-app-name {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yt-text-primary);
+}
+
+.st-app-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #d0d0d0;
+}
+
+/* --------------------------------------------------------------------------
+   Advanced Settings ID Copy Fields
+   -------------------------------------------------------------------------- */
+
+.st-id-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 356px;
+  height: 50px;
+  padding: 0 6px 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: transparent;
+}
+
+.st-id-value {
+  font-size: 14px;
+  color: var(--yt-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--yt-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+
+.st-copy-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Light Theme Compatibility
+   -------------------------------------------------------------------------- */
+
+html[data-theme="light"] .settings-page {
+  --st-link: #065fd4;
+  --st-link-hover: #0448a3;
+  --st-toggle-track-off: #bdbdbd;
+  --st-toggle-thumb-off: #ffffff;
+  --st-toggle-track-on: rgba(6, 95, 212, 0.38);
+  --st-toggle-thumb-on: #065fd4;
+  --st-checkbox-on: #065fd4;
+  --st-divider: rgba(0, 0, 0, 0.12);
+  --st-sidebar-active: rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="light"] .settings-sidebar-heading,
+html[data-theme="light"] .st-hero-subtitle,
+html[data-theme="light"] .st-section-desc,
+html[data-theme="light"] .st-helper,
+html[data-theme="light"] .st-toggle-desc,
+html[data-theme="light"] .st-app-desc {
+  color: #505050;
+}
+
+html[data-theme="light"] .st-outline-btn,
+html[data-theme="light"] .st-id-field,
+html[data-theme="light"] .st-copy-btn {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="light"] .st-select-wrap {
+  background-color: #f2f2f2;
+  border-bottom-color: rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="light"] .st-select option {
+  background-color: #ffffff;
+  color: #0f0f0f;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .settings-main {
+    padding: 24px 28px 72px;
+  }
+
+  .settings-panel {
+    margin-left: 0;
+  }
+
+  .st-hero-illustration {
+    margin-top: -12px;
+    margin-right: 0;
+  }
+
+  .st-hero-illustration svg,
+  .st-hero-illustration img {
+    width: 132px;
+  }
+
+  .st-app-row {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .settings-sidebar {
+    top: 0;
+    padding-top: calc(var(--header-height) + 12px);
+    transform: translateX(-100%);
+    z-index: calc(var(--z-scrim) + 1);
+  }
+
+  body.settings-drawer-open .settings-sidebar {
+    transform: translateX(0);
+    box-shadow: 4px 0 28px rgba(0, 0, 0, 0.7);
+  }
+
+  .settings-main {
+    margin-left: 0;
+    padding: 20px 16px 64px;
+  }
+
+  .st-eyebrow {
+    margin-bottom: 24px;
+  }
+
+  .st-hero {
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  .st-hero-illustration {
+    margin-top: 0;
+  }
+
+  .st-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .st-row-label {
+    width: auto;
+  }
+
+  .st-row-inline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .st-app-row {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .st-app-body {
+    flex-basis: calc(100% - 62px);
+  }
+}
+

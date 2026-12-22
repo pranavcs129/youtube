@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Left Navigation Sidebar — Expanded (240px) & Compact (72px) & Mobile Drawer
+   ========================================================================== */
+
+.sidebar {
+  --scrollbar-thumb: #717171;
+  --scrollbar-track: transparent;
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  width: var(--current-sidebar-width);
+  z-index: var(--z-sidebar);
+  background-color: var(--yt-bg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-color: transparent var(--scrollbar-track);
+  scrollbar-width: thin;
+  transition: width 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sidebar:hover {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .sidebar {
+    scrollbar-width: auto;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+  }
+
+  .sidebar:hover::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+}
+
+/* Expanded mode content — 2026 pill + collapsible tree design */
+.sidebar-expanded {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 18px;
+  min-height: 100%;
+  gap: 2px;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-divider {
+  display: none;
+}
+
+/* Native <details> collapsible tree groups with animated ::details-content (modern-web-guidance) */
+.sidebar-group {
+  display: block;
+}
+
+.sidebar-group-toggle {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--yt-text-primary);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease;
+}
+
+.sidebar-group-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.sidebar-group-toggle:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.08) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-group-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.sidebar-group-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yt-text-primary);
+  rotate: 180deg;
+  flex-shrink: 0;
+}
+
+.sidebar-group[open] > .sidebar-group-toggle .sidebar-group-chevron {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-group-chevron {
+    transition: rotate 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+.sidebar-group-chevron svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-group::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.sidebar-group:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-group::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Curved L-shaped tree connector line across You, Subscriptions, and More */
+.sidebar-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 6px;
+  margin-left: 17px;
+}
+
+.sidebar-tree::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 19px;
+  width: 9px;
+  border-left: 1.2px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1.2px solid rgba(255, 255, 255, 0.16);
+  border-bottom-left-radius: 9px;
+  pointer-events: none;
+}
+
+.sidebar-tree .sidebar-item {
+  height: 40px;
+  padding: 0 12px 0 10px;
+  gap: 16px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--yt-text-primary);
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.sidebar-item:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.08) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-item.is-active {
+  background-color: rgba(255, 255, 255, 0.12);
+  font-weight: 500;
+}
+
+.sidebar-item.is-active:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sidebar-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.sidebar-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Channel subscription rows */
+.channel-item {
+  gap: 16px;
+}
+
+.channel-item-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: #272727;
+}
+
+.channel-unread-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--yt-blue);
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+
+/* Compact 1-line footer matching 2026 screenshot ("Terms  Privacy  More") */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 18px 12px 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sidebar-footer-links a:hover {
+  color: var(--yt-text-primary);
+}
+
+/* Compact (collapsed) mode — 2026 icon-only circular rail (46px vertical pitch) */
+body.sidebar-collapsed {
+  --feed-inline-padding: 16px;
+}
+
+.sidebar-compact {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0 16px;
+  min-height: 100%;
+  gap: 2px;
+}
+
+.compact-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--yt-text-primary);
+  transition: background-color 140ms ease;
+}
+
+.compact-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.compact-item.is-active {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.compact-item.is-active:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.compact-item .sidebar-item-icon,
+.compact-item .sidebar-item-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Toggle visibility between expanded and compact */
+body.sidebar-collapsed .sidebar-expanded {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar-compact {
+  display: flex;
+}
+
+/* Mobile drawer scrim */
+.sidebar-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  background-color: rgba(0, 0, 0, 0.58);
+}
+
+.sidebar-scrim[hidden] {
+  display: none;
+}
+
+/* Force overlay drawer mode (used on Watch page) */
+body.force-drawer .sidebar {
+  top: 0;
+  width: 240px;
+  z-index: calc(var(--z-scrim) + 1);
+  transform: translateX(-100%);
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+  padding-top: var(--header-height);
+}
+
+body.force-drawer .sidebar-expanded {
+  display: flex;
+}
+
+body.force-drawer .sidebar-compact {
+  display: none;
+}
+
+body.force-drawer.mobile-drawer-open .sidebar {
+  transform: translateX(0);
+  box-shadow: 4px 0 28px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive: below 760px drawer */
+@media (max-width: 760px) {
+  .sidebar {
+    top: 0;
+    width: 240px;
+    z-index: calc(var(--z-scrim) + 1);
+    transform: translateX(-100%);
+    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+    padding-top: var(--header-height);
+  }
+
+  body.mobile-drawer-open .sidebar {
+    transform: translateX(0);
+    box-shadow: 4px 0 28px rgba(0, 0, 0, 0.7);
+  }
+
+  body.sidebar-collapsed .sidebar-expanded,
+  .sidebar-expanded {
+    display: flex;
+  }
+
+  body.sidebar-collapsed .sidebar-compact,
+  .sidebar-compact {
+    display: none;
+  }
+}
+

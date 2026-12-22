@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shorts — YouTube</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./src/css/global.css" />
+    <link rel="stylesheet" href="./src/css/header.css" />
+    <link rel="stylesheet" href="./src/css/profileMenu.css" />
+    <link rel="stylesheet" href="./src/css/sidebar.css" />
+    <link rel="stylesheet" href="./src/css/shorts.css" />
+    <script type="module" src="./src/js/main.js"></script>
+  </head>
+  <body class="shorts-page">
+    <a class="skip-link" href="#app-viewport">Skip to Shorts feed</a>
+
+    <header id="masthead" class="masthead" role="banner"></header>
+    <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div id="app-viewport"></div>
+
+    <div id="video-menu-popover" class="yt-menu-popover" popover="auto">
+      <div id="video-menu-list" class="yt-menu-list" focusgroup="menu nomemory" aria-label="Video actions"></div>
+    </div>
+
+    <div id="toast" class="yt-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <dialog id="voice-dialog" class="voice-dialog" aria-labelledby="voice-dialog-title">
+      <div class="voice-dialog-inner">
+        <button id="voice-dialog-close" class="icon-btn voice-dialog-close" type="button" aria-label="Close"></button>
+        <p id="voice-dialog-title" class="voice-dialog-title">Search with your voice</p>
+        <p class="voice-dialog-subtitle">
+          Voice input requires a microphone connection. Try typing your search query instead.
+        </p>
+        <div class="voice-mic-ring" aria-hidden="true">
+          <div class="voice-mic-circle" id="voice-mic-icon"></div>
+        </div>
+        <button id="voice-dialog-ok" class="yt-pill-btn secondary" type="button">Use keyboard search</button>
+      </div>
+    </dialog>
+  </body>
+</html>
