@@ -5,32 +5,6 @@
 
 const PREFIX = 'yt_clone_v1_';
 
-const DEFAULT_WATCH_LATER = [
-  'quadrillion-carrots',
-  'short-lighting-test',
-  'micro-fab-lab',
-  'alaakaa-nightfall',
-  'eclipse-protocol-explained',
-  'kaattirulil-maayan',
-  'athimanoharam-trailer',
-  'short-consistency',
-  'retro-train-sim',
-  'vaanam-1998-teaser',
-  'midnight-terrace-unplugged',
-  'short-armor-build',
-];
-
-const DEFAULT_LIKED_VIDEOS = [
-  'alaakaa-nightfall',
-  'kaattirulil-maayan',
-  'midnight-terrace-unplugged',
-  'athimanoharam-trailer',
-  'micro-fab-lab',
-  'eclipse-protocol-explained',
-  'short-lighting-test',
-  'short-uk-acoustic',
-];
-
 function read(key, fallback) {
   try {
     const raw = window.localStorage.getItem(PREFIX + key);
@@ -61,7 +35,7 @@ export const storage = {
 
   getWatchLater() {
     const raw = read('watch_later', null);
-    return Array.isArray(raw) ? raw : [...DEFAULT_WATCH_LATER];
+    return Array.isArray(raw) ? raw : [];
   },
   setWatchLater(ids) {
     write('watch_later', Array.isArray(ids) ? ids : []);
@@ -137,7 +111,7 @@ export const storage = {
   // Watch, Search, Channel & Library persistent interactions
   getLikedVideos() {
     const raw = read('liked_videos', null);
-    return Array.isArray(raw) ? raw : [...DEFAULT_LIKED_VIDEOS];
+    return Array.isArray(raw) ? raw : [];
   },
   isLiked(videoId) {
     return this.getLikedVideos().includes(videoId);
@@ -176,11 +150,7 @@ export const storage = {
     return added;
   },
 
-  getSubscribedChannels: () => read('subscribed_channels', [
-    'aedits', 'af-world', 'af-vlogs', 'aizi-channel', 'akhil-nrd',
-    'akhilsha-ansar', 'akshay-vlogs', 'tala-music', 'kettoo',
-    'framecut-media', 'deccan-sound', 'silicon-atlas',
-  ]),
+  getSubscribedChannels: () => read('subscribed_channels', []),
   isSubscribed(channelId) {
     return this.getSubscribedChannels().includes(channelId);
   },
@@ -200,25 +170,7 @@ export const storage = {
 
   getWatchHistory() {
     const raw = read('watch_history', null);
-    if (Array.isArray(raw)) return raw;
-    const now = Date.now();
-    const DAY = 86_400_000;
-    return [
-      { id: 'alaakaa-nightfall', watchedAt: now - 3600_000, progressPct: 68, desc: 'Alaakaa Nightfall (Tamil) Video Song featuring Kaavya, Arjun Dev & Sanjana Raj in 4K.' },
-      { id: 'short-lighting-test', watchedAt: now - 7200_000, progressPct: 100 },
-      { id: 'micro-fab-lab', watchedAt: now - 10_800_000, progressPct: 45 },
-      { id: 'quadrillion-carrots', watchedAt: now - 14_400_000, progressPct: 88 },
-      { id: 'kaattirulil-maayan', watchedAt: now - DAY - 3600_000, progressPct: 100 },
-      { id: 'eclipse-protocol-explained', watchedAt: now - DAY - 7200_000, progressPct: 52 },
-      { id: 'athimanoharam-trailer', watchedAt: now - DAY - 10_800_000, progressPct: 95 },
-      { id: 'short-consistency', watchedAt: now - 2 * DAY - 1800_000 },
-      { id: 'short-armor-build', watchedAt: now - 2 * DAY - 3600_000 },
-      { id: 'short-uk-acoustic', watchedAt: now - 2 * DAY - 5400_000 },
-      { id: 'short-titanium-sling', watchedAt: now - 2 * DAY - 7200_000 },
-      { id: 'short-tram-rain', watchedAt: now - 2 * DAY - 9000_000 },
-      { id: 'retro-train-sim', watchedAt: now - 2 * DAY - 10_800_000, progressPct: 74 },
-      { id: 'midnight-terrace-unplugged', watchedAt: now - 2 * DAY - 14_400_000, progressPct: 100 },
-    ];
+    return Array.isArray(raw) ? raw : [];
   },
   setWatchHistory(entries) {
     write('watch_history', Array.isArray(entries) ? entries : []);

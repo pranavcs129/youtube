@@ -1646,28 +1646,7 @@ document.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------------------
 
 const commentsEl = document.getElementById('watch-comments');
-const DEFAULT_COMMENTS = [
-  {
-    id: 'c1',
-    author: '@sampleviewer',
-    time: '2 days ago',
-    text: 'The drop around 0:30 hits so cleanly — love the lighting and pacing through 1:15.',
-    likes: 24,
-    pinned: true,
-    hearted: true,
-    replies: [
-      { id: 'c1-r1', author: video.channelName, time: '1 day ago', text: 'Appreciate you watching! Glad you caught that transition.' },
-    ],
-  },
-  {
-    id: 'c2',
-    author: '@designnotes',
-    time: '5 days ago',
-    text: 'Try pressing ? for keyboard shortcuts or t for cinema mode while watching.',
-    likes: 11,
-    replies: [],
-  },
-];
+const DEFAULT_COMMENTS = [];
 let sortMode = 'top';
 const openReplyThreads = new Set();
 const activeReplyForms = new Set();
