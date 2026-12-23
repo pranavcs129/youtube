@@ -308,21 +308,14 @@ export function mount(outlet) {
     observers.splice(0).forEach((o) => o.disconnect());
     document.title = 'Memberships — YouTube';
     root.innerHTML = '';
-    if (
-      !popularCreators.length &&
-      !upAndComingCreators.length &&
-      !trendingMembersContent.length &&
-      !lovedByMembersContent.length
-    ) {
-      root.append(
-        buildHeaderAndChips(),
-        createEmptyStateCard({
-          title: 'No memberships yet',
-          subtitle: 'Join your favourite channels to unlock members-only videos, badges, and perks here.',
-        }),
-      );
-      return;
-    }
+    root.append(
+      buildHeaderAndChips(),
+      createEmptyStateCard({
+        title: 'No memberships yet',
+        subtitle: 'Join your favourite channels to unlock members-only videos, badges, and perks here.',
+      }),
+    );
+    return;
     root.append(
       buildHeaderAndChips(),
       buildCreatorsShelf('Popular creators', popularCreators, true),
