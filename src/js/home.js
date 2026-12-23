@@ -430,7 +430,7 @@ export function mount(outlet, { params, navigate }) {
     });
     feedEl.append(primaryGrid);
 
-    if (activeCategory === 'All') {
+    if (activeCategory === 'All' && shorts.length > 0) {
       feedEl.append(buildShortsSection());
     }
 
