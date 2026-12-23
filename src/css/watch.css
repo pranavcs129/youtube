@@ -123,26 +123,6 @@ body.theatre-mode .watch-layout {
   transform: translateZ(0);
 }
 
-.player-shell[data-quality-tier="480p"] .player-video,
-.player-shell[data-quality-tier="480p"] .player-poster {
-  filter: blur(0.6px);
-}
-
-.player-shell[data-quality-tier="360p"] .player-video,
-.player-shell[data-quality-tier="360p"] .player-poster {
-  filter: blur(1.3px);
-}
-
-.player-shell[data-quality-tier="240p"] .player-video,
-.player-shell[data-quality-tier="240p"] .player-poster {
-  filter: blur(2.2px) contrast(0.96);
-}
-
-.player-shell[data-quality-tier="144p"] .player-video,
-.player-shell[data-quality-tier="144p"] .player-poster {
-  filter: blur(3.6px) contrast(0.92);
-}
-
 .player-shell.is-playing.has-real-video .player-center-badge {
   opacity: 0;
   pointer-events: none;
