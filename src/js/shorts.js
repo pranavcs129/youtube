@@ -8,7 +8,7 @@ import { icons } from './icons.js';
 import { shorts } from '../data/videos.js';
 import { getAccountById } from '../data/channels.js';
 import { storage } from './storage.js';
-import { showToast } from './toast.js';
+import { showToast, createEmptyStateCard } from './toast.js';
 
 const BASE_COMMENTS = [
   { author: '@viewerone', time: '3 hr ago', text: 'That sound transition fits the clip so cleanly!' },
@@ -36,6 +36,22 @@ export function mount(outlet, { params }) {
   const feedEl = outlet.querySelector('#shorts-feed');
   const prevBtn = outlet.querySelector('#short-prev');
   const nextBtn = outlet.querySelector('#short-next');
+
+  if (!shorts.length) {
+    feedEl.append(
+      createEmptyStateCard({
+        title: 'No Shorts yet',
+        subtitle: 'Upload a Short to start watching vertical videos here.',
+      }),
+    );
+    prevBtn.hidden = true;
+    nextBtn.hidden = true;
+    return {
+      unmount() {
+        document.body.classList.remove('shorts-page');
+      },
+    };
+  }
   const menuPopover = outlet.querySelector('#shorts-menu-popover');
   const menuList = outlet.querySelector('#shorts-menu-list');
 
