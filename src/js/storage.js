@@ -189,7 +189,9 @@ export const storage = {
     const added = !subs.has(channelId);
     if (added) subs.add(channelId);
     else subs.delete(channelId);
-    write('subscribed_channels', [...subs]);
+    const next = [...subs];
+    write('subscribed_channels', next);
+    window.dispatchEvent(new CustomEvent('yt:subscriptions-updated', { detail: next }));
     return added;
   },
 

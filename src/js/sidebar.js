@@ -6,7 +6,7 @@
 
 import { icons } from './icons.js';
 import {
-  subscriptions,
+  getChannelById,
   INITIAL_VISIBLE_SUBSCRIPTIONS,
 } from '../data/channels.js';
 import { createChannelItem } from '../components/channelItem.js';
@@ -104,27 +104,44 @@ export function initSidebar({ onStateChange, forceDrawer: initialForceDrawer = f
 
   const renderSubscriptions = (container) => {
     container.innerHTML = '';
+    const allSubscribed = storage
+      .getSubscribedChannels()
+      .map((id) => getChannelById(id))
+      .filter(Boolean);
+
+    if (allSubscribed.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'sidebar-item';
+      empty.style.color = 'var(--yt-text-secondary)';
+      empty.style.pointerEvents = 'none';
+      empty.innerHTML = `<span class="sidebar-item-label">No subscriptions</span>`;
+      container.append(empty);
+      return;
+    }
+
     const list = subsExpanded
-      ? subscriptions
-      : subscriptions.slice(0, INITIAL_VISIBLE_SUBSCRIPTIONS);
+      ? allSubscribed
+      : allSubscribed.slice(0, INITIAL_VISIBLE_SUBSCRIPTIONS);
 
     list.forEach((ch) => container.append(createChannelItem(ch)));
 
-    const toggleBtn = document.createElement('button');
-    toggleBtn.type = 'button';
-    toggleBtn.className = 'sidebar-item';
-    toggleBtn.setAttribute('aria-expanded', String(subsExpanded));
-    toggleBtn.innerHTML = `
-      <span class="sidebar-item-icon">${subsExpanded ? icons.chevronUp : icons.chevronDown}</span>
-      <span class="sidebar-item-label">${subsExpanded ? 'Show less' : 'Show more'}</span>
-    `;
-    toggleBtn.addEventListener('click', () => {
-      subsExpanded = !subsExpanded;
-      storage.setSubsExpanded(subsExpanded);
-      renderSubscriptions(container);
-      updateActiveRoute();
-    });
-    container.append(toggleBtn);
+    if (allSubscribed.length > INITIAL_VISIBLE_SUBSCRIPTIONS) {
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'sidebar-item';
+      toggleBtn.setAttribute('aria-expanded', String(subsExpanded));
+      toggleBtn.innerHTML = `
+        <span class="sidebar-item-icon">${subsExpanded ? icons.chevronUp : icons.chevronDown}</span>
+        <span class="sidebar-item-label">${subsExpanded ? 'Show less' : 'Show more'}</span>
+      `;
+      toggleBtn.addEventListener('click', () => {
+        subsExpanded = !subsExpanded;
+        storage.setSubsExpanded(subsExpanded);
+        renderSubscriptions(container);
+        updateActiveRoute();
+      });
+      container.append(toggleBtn);
+    }
   };
 
   sidebar.innerHTML = `
@@ -265,7 +282,12 @@ export function initSidebar({ onStateChange, forceDrawer: initialForceDrawer = f
     </nav>
   `;
 
-  renderSubscriptions(document.getElementById('sidebar-subs-list'));
+  const subsListEl = document.getElementById('sidebar-subs-list');
+  renderSubscriptions(subsListEl);
+  window.addEventListener('yt:subscriptions-updated', () => {
+    renderSubscriptions(subsListEl);
+    updateActiveRoute();
+  });
   updateActiveRoute();
   applyCollapsed();
 
