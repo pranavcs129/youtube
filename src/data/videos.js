@@ -81,7 +81,7 @@ export const videos = [
     verified: true,
     avatars: ['./assets/avatars/sony%20music.png'],
     thumbnail: './assets/thumbnails/aeroplane.jpeg',
-    videoSrc: './assets/videos/Aeroplane%20Lyric%20Video%20_%20SCENE%20_%20Suriya%20_%20Nazriya%20Nazim%20_%20Naslen%20_%20Sushin%20Shyam%20_%20JithuMadhavan(1080P_HD).mp4',
+    videoUrl: './assets/videos/' + encodeURIComponent('Aeroplane Lyric Video _ SCENE _ Suriya _ Nazriya Nazim _ Naslen _ Sushin Shyam _ JithuMadhavan(1080P_HD).mp4'),
     duration: '3:51',
     badgeType: 'music',
     views: '4.1m',
