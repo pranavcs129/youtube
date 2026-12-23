@@ -1,6 +1,5 @@
 /**
  * Local channel catalog and account directory.
- * Add real channels to `channelDirectory` as you upload them.
  */
 
 export const availableAccounts = [
@@ -24,7 +23,43 @@ export function getAccountById(id) {
 
 export const subscriptions = [];
 
-export const channelDirectory = [];
+export const channelDirectory = [
+  {
+    id: 'divo-music',
+    name: 'Divo Music',
+    handle: '@divomusic',
+    avatar: './assets/avatars/diva%20music.jpeg',
+    verified: true,
+  },
+  {
+    id: 'sony-music',
+    name: 'Sony Music',
+    handle: '@sonymusic',
+    avatar: './assets/avatars/sony%20music.png',
+    verified: true,
+  },
+  {
+    id: 'marvel-entertainment',
+    name: 'Marvel Entertainment',
+    handle: '@marvel',
+    avatar: './assets/avatars/marval%20entertaiment.jpeg',
+    verified: true,
+  },
+  {
+    id: 'warner-bros',
+    name: 'Warner Bros. Pictures',
+    handle: '@warnerbros',
+    avatar: './assets/avatars/warner%20bros.jpeg',
+    verified: true,
+  },
+  {
+    id: 'red-chillies',
+    name: 'Red Chillies Entertainment',
+    handle: '@redchillies',
+    avatar: './assets/avatars/red%20chillies%20entertaiment.jpeg',
+    verified: true,
+  },
+];
 
 export function getChannelById(id) {
   return (
