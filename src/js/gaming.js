@@ -6,6 +6,7 @@
 import '../css/home.css';
 import '../css/gaming.css';
 import { icons } from './icons.js';
+import { createEmptyStateCard } from './toast.js';
 import {
   gamingHeroSlides,
   featuredGamingVideos,
@@ -633,6 +634,16 @@ export function mount(outlet) {
     observers.splice(0).forEach((o) => o.disconnect());
     document.title = 'Gaming — YouTube';
     root.innerHTML = '';
+    if (!gamingHeroSlides.length && !featuredGamingVideos.length && !recommendedGamingVideos.length) {
+      root.append(
+        buildPageHeader(),
+        createEmptyStateCard({
+          title: 'No gaming videos yet',
+          subtitle: 'Upload or watch gaming videos to see featured streams, highlights, and recommendations here.',
+        }),
+      );
+      return;
+    }
     root.append(
       buildPageHeader(),
       buildHeroCarousel(),

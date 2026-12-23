@@ -6,6 +6,7 @@
 import '../css/home.css';
 import '../css/live.css';
 import { icons } from './icons.js';
+import { createEmptyStateCard } from './toast.js';
 import { liveHeroSlides, liveShelves } from '../data/live.js';
 import { createVideoCard } from '../components/videoCard.js';
 import { storage } from './storage.js';
@@ -508,6 +509,16 @@ export function mount(outlet) {
     clearInterval(heroAutoTimer);
     document.title = 'Live — YouTube';
     root.innerHTML = '';
+    if (!liveHeroSlides.length && !liveShelves.length) {
+      root.append(
+        buildPageHeader(),
+        createEmptyStateCard({
+          title: 'No live streams right now',
+          subtitle: 'Check back later or upload a live stream to see active broadcasts here.',
+        }),
+      );
+      return;
+    }
     root.append(buildPageHeader(), buildHeroCarousel(), buildShelves());
   }
 

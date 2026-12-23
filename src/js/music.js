@@ -16,7 +16,7 @@ import {
   getMusicPlaylistById,
 } from '../data/music.js';
 import { storage } from './storage.js';
-import { showToast } from './toast.js';
+import { showToast, createEmptyStateCard } from './toast.js';
 
 export function mount(outlet, { params, navigate }) {
   outlet.innerHTML = `
@@ -512,6 +512,16 @@ export function mount(outlet, { params, navigate }) {
 
     document.title = 'Music — YouTube';
     root.innerHTML = '';
+    if (!musicShelves.length && activeTab !== 'Posts') {
+      root.append(
+        renderChannelHeaderAndTabs(),
+        createEmptyStateCard({
+          title: 'No music videos yet',
+          subtitle: 'Upload music videos or songs to see curated mixes and playlists here.',
+        }),
+      );
+      return;
+    }
     root.append(
       renderHeroSection(),
       renderChannelHeaderAndTabs(),

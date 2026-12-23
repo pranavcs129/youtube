@@ -34,3 +34,19 @@ export function showToast(message, action = null) {
   }, action ? 5200 : 3000);
 }
 
+export function createEmptyStateCard({ title, subtitle }) {
+  const wrap = document.createElement('div');
+  wrap.className = 'yt-empty-card-wrap';
+  const card = document.createElement('div');
+  card.className = 'yt-empty-card';
+  const h2 = document.createElement('h2');
+  h2.className = 'yt-empty-card-title';
+  h2.textContent = title;
+  const p = document.createElement('p');
+  p.className = 'yt-empty-card-subtitle';
+  p.textContent = subtitle;
+  card.append(h2, p);
+  wrap.append(card);
+  return wrap;
+}
+

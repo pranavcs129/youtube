@@ -8,6 +8,7 @@ import '../css/home.css';
 import '../css/podcasts.css';
 import { icons } from './icons.js';
 import { getVideoById } from '../data/videos.js';
+import { createEmptyStateCard } from './toast.js';
 import {
   podcastShowShelves,
   livePodcastVideos,
@@ -400,6 +401,16 @@ export function mount(outlet, { params, navigate }) {
 
     document.title = 'Podcasts — YouTube';
     root.innerHTML = '';
+    if (!podcastShowShelves.length) {
+      root.append(
+        buildPageHeader(),
+        createEmptyStateCard({
+          title: 'No podcasts available yet',
+          subtitle: 'Upload or explore podcast episodes to build your shows and playlists here.',
+        }),
+      );
+      return;
+    }
     root.append(
       buildPageHeader(),
       buildShowShelf(podcastShowShelves[0], 0),

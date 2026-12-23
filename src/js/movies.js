@@ -7,6 +7,7 @@ import '../css/home.css';
 import '../css/movies.css';
 import { icons } from './icons.js';
 import { getVideoById } from '../data/videos.js';
+import { createEmptyStateCard } from './toast.js';
 import {
   moviesHeroSlides,
   primetimeChannels,
@@ -743,6 +744,16 @@ export function mount(outlet) {
 
     if (activeTab === 'Library') {
       root.append(buildLibraryTab());
+      return;
+    }
+
+    if (!moviesHeroSlides.length && !movieShelves.length) {
+      root.append(
+        createEmptyStateCard({
+          title: 'No movies or trailers yet',
+          subtitle: 'Upload trailers or cinema videos to browse featured releases and shelves here.',
+        }),
+      );
       return;
     }
 
