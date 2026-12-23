@@ -551,6 +551,7 @@ syncAmbientGlow();
 const setPlaying = (next, { flash = true } = {}) => {
   playerState.isPlaying = next;
   playerShell.classList.toggle('is-playing', playerState.isPlaying);
+  showPlayerControls();
   document.getElementById('p-play').innerHTML = playerState.isPlaying ? icons.pauseSolid : icons.playSolid;
   document.getElementById('p-play').setAttribute('aria-label', playerState.isPlaying ? 'Pause (k)' : 'Play (k)');
   document.getElementById('player-center-badge').innerHTML = playerState.isPlaying ? icons.pauseSolid : icons.playSolid;
