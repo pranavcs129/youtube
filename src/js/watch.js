@@ -381,6 +381,33 @@ const realVideoEl = playerShell.querySelector('#player-video');
 const codecWarnEl = playerShell.querySelector('#player-codec-warn');
 const bufferedEl = playerShell.querySelector('.player-progress-buffered');
 
+let controlsIdleTimer = 0;
+function showPlayerControls() {
+  playerShell.classList.remove('is-controls-hidden');
+  clearTimeout(controlsIdleTimer);
+  const settingsOpen = !playerShell.querySelector('#p-settings-menu')?.hidden;
+  if (playerState.playing && !settingsOpen) {
+    controlsIdleTimer = window.setTimeout(() => {
+      const stillOpen = !playerShell.querySelector('#p-settings-menu')?.hidden;
+      if (playerState.playing && !stillOpen) {
+        playerShell.classList.add('is-controls-hidden');
+      }
+    }, 2600);
+  }
+}
+
+playerShell.addEventListener('mousemove', showPlayerControls);
+playerShell.addEventListener('mousedown', showPlayerControls);
+playerShell.addEventListener('touchstart', showPlayerControls, { passive: true });
+playerShell.addEventListener('keydown', showPlayerControls);
+playerShell.addEventListener('mouseleave', () => {
+  clearTimeout(controlsIdleTimer);
+  const settingsOpen = !playerShell.querySelector('#p-settings-menu')?.hidden;
+  if (playerState.playing && !settingsOpen) {
+    playerShell.classList.add('is-controls-hidden');
+  }
+});
+
 const syncQualityLoop = () => {
   const eff = getEffectiveQualityOption();
   const targetH = eff?.height || playerState.nativeHeight;

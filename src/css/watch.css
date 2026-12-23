@@ -210,6 +210,17 @@ body.theatre-mode .watch-layout {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.player-shell.is-playing.is-controls-hidden .player-controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player-shell.is-playing.is-controls-hidden .player-surface {
+  cursor: none;
 }
 
 /* Red-to-magenta gradient scrub bar with chapter gap ticks */
