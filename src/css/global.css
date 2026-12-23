@@ -1444,6 +1444,10 @@ html[data-theme="light"] .profile-menu-popover {
   box-shadow: 0 6px 28px rgba(0, 0, 0, 0.16);
 }
 
+img.is-missing-media {
+  opacity: 0;
+}
+
 html[data-theme="light"] .yt-upload-select-btn {
   background-color: #0f0f0f;
   color: #ffffff;

@@ -91,6 +91,19 @@ headerApi = initHeader({
 installFocusgroupFallback();
 initQueueDock({ navigate });
 
+// Gracefully hide missing media images (e.g. when deployed without local asset folders)
+// while preserving container dimensions, aspect ratios, and neutral/black placeholders.
+document.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (img && img.tagName === 'IMG') {
+      img.classList.add('is-missing-media');
+    }
+  },
+  true,
+);
+
 const outlet = document.getElementById('app-viewport');
 
 initRouter({
