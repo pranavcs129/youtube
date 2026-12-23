@@ -1378,87 +1378,119 @@ function openShareModal() {
   requestAnimationFrame(syncArrows);
 }
 
-function openSaveToPlaylistModal() {
-  document.getElementById('yt-save-pl-dialog')?.remove();
-  const dlg = document.createElement('dialog');
-  dlg.id = 'yt-save-pl-dialog';
-  dlg.className = 'yt-modal-dialog yt-save-pl-dialog';
+function openSaveToPlaylistModal(anchorBtn) {
+  document.getElementById('yt-save-pl-popover')?.remove();
+  const pop = document.createElement('div');
+  pop.id = 'yt-save-pl-popover';
+  pop.className = 'yt-save-pl-popover';
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-label', 'Save to');
 
   let showCreate = false;
+  const closePop = () => {
+    pop.remove();
+    document.removeEventListener('pointerdown', onOutside, true);
+    document.removeEventListener('keydown', onEsc);
+  };
+  const onOutside = (e) => {
+    if (!pop.contains(e.target) && !anchorBtn?.contains(e.target)) closePop();
+  };
+  const onEsc = (e) => {
+    if (e.key === 'Escape') closePop();
+  };
+
   const renderList = () => {
-    const inWL = storage.getWatchLater().includes(video.id);
+    const wlIds = storage.getWatchLater();
+    const inWL = wlIds.includes(video.id);
+    const wlThumb = wlIds.map(getVideoById).find((v) => v?.thumbnail)?.thumbnail || '';
     const customLists = storage.getCustomPlaylists();
-    dlg.innerHTML = `
-      <div class="yt-modal-head">
-        <h2>Save video to...</h2>
-        <button type="button" class="icon-btn yt-modal-close" aria-label="Close">${icons.close}</button>
+
+    pop.innerHTML = `
+      <div class="yt-save-pl-head">Save to...</div>
+      <div class="yt-save-pl-list">
+        <button type="button" class="yt-save-pl-item" data-pl-wl="1" aria-pressed="${inWL}">
+          <span class="yt-save-pl-thumb">${wlThumb ? `<img src="${wlThumb}" alt="" />` : ''}</span>
+          <span class="yt-save-pl-info">
+            <span class="yt-save-pl-title">Watch later</span>
+            <span class="yt-save-pl-vis">Private</span>
+          </span>
+          <span class="yt-save-pl-mark">${inWL ? icons.watchBookmarkFilled : icons.watchBookmarkOutline}</span>
+        </button>
+        ${customLists.map((pl) => {
+          const saved = (pl.videoIds || []).includes(video.id);
+          const plThumb = (pl.videoIds || []).map(getVideoById).find((v) => v?.thumbnail)?.thumbnail || '';
+          return `
+            <button type="button" class="yt-save-pl-item" data-pl-id="${pl.id}" aria-pressed="${saved}">
+              <span class="yt-save-pl-thumb">${plThumb ? `<img src="${plThumb}" alt="" />` : ''}</span>
+              <span class="yt-save-pl-info">
+                <span class="yt-save-pl-title"></span>
+                <span class="yt-save-pl-vis">${pl.visibility || 'Private'}</span>
+              </span>
+              <span class="yt-save-pl-mark">${saved ? icons.watchBookmarkFilled : icons.watchBookmarkOutline}</span>
+            </button>
+          `;
+        }).join('')}
       </div>
-      <div class="yt-modal-body yt-save-pl-body">
-        <label class="yt-save-pl-row">
-          <input type="checkbox" data-pl-wl="1" ${inWL ? 'checked' : ''} />
-          <span>Watch Later</span>
-          <span class="yt-save-pl-lock">${icons.lockSmall}</span>
-        </label>
-        ${customLists.map((pl) => `
-          <label class="yt-save-pl-row">
-            <input type="checkbox" data-pl-id="${pl.id}" ${(pl.videoIds || []).includes(video.id) ? 'checked' : ''} />
-            <span class="yt-save-pl-name"></span>
-            ${pl.visibility === 'Private' ? `<span class="yt-save-pl-lock">${icons.lockSmall}</span>` : ''}
+      ${showCreate ? `
+        <form class="yt-save-pl-create" id="yt-save-pl-form">
+          <label class="yt-modal-field">
+            <span>Name</span>
+            <input type="text" id="yt-new-pl-name" placeholder="Enter playlist name..." required maxlength="80" />
           </label>
-        `).join('')}
-        ${showCreate ? `
-          <form class="yt-save-pl-create" id="yt-save-pl-form">
-            <label class="yt-modal-field">
-              <span>Name</span>
-              <input type="text" id="yt-new-pl-name" placeholder="Enter playlist name..." required maxlength="80" />
-            </label>
-            <label class="yt-modal-field">
-              <span>Privacy</span>
-              <select id="yt-new-pl-vis">
-                <option value="Private">Private</option>
-                <option value="Public">Public</option>
-              </select>
-            </label>
-            <div class="yt-modal-actions">
-              <button type="button" class="yt-pill-btn secondary" id="yt-new-pl-cancel">Cancel</button>
-              <button type="submit" class="yt-pill-btn primary">Create</button>
-            </div>
-          </form>
-        ` : `
-          <button type="button" class="yt-save-pl-new-btn" id="yt-save-pl-new-btn">${icons.plus}<span>New playlist</span></button>
-        `}
-      </div>
+          <label class="yt-modal-field">
+            <span>Privacy</span>
+            <select id="yt-new-pl-vis">
+              <option value="Private">Private</option>
+              <option value="Public">Public</option>
+            </select>
+          </label>
+          <div class="yt-modal-actions">
+            <button type="button" class="yt-pill-btn secondary" id="yt-new-pl-cancel">Cancel</button>
+            <button type="submit" class="yt-pill-btn primary">Create</button>
+          </div>
+        </form>
+      ` : `
+        <div class="yt-save-pl-foot">
+          <button type="button" class="yt-save-pl-new-pill" id="yt-save-pl-new-btn">${icons.plus}<span>New playlist</span></button>
+        </div>
+      `}
     `;
 
     customLists.forEach((pl, idx) => {
-      const lbl = dlg.querySelectorAll('.yt-save-pl-name')[idx];
-      if (lbl) lbl.textContent = pl.title;
+      const titles = pop.querySelectorAll('[data-pl-id] .yt-save-pl-title');
+      if (titles[idx]) titles[idx].textContent = pl.title;
     });
-    dlg.querySelector('.yt-modal-close').addEventListener('click', () => dlg.close());
-    dlg.querySelector('[data-pl-wl]').addEventListener('change', () => {
+
+    pop.querySelector('[data-pl-wl]').addEventListener('click', () => {
       inWatchLater = storage.toggleWatchLater(video.id);
       renderMeta();
-      showToast(inWatchLater ? 'Saved to Watch Later' : 'Removed from Watch Later');
+      renderList();
+      showToast(inWatchLater ? 'Saved to Watch later' : 'Removed from Watch later');
     });
-    dlg.querySelectorAll('[data-pl-id]').forEach((cb) => {
-      cb.addEventListener('change', () => {
-        const added = storage.toggleVideoInPlaylist(cb.dataset.plId, video.id);
-        showToast(added ? 'Added to playlist' : 'Removed from playlist');
+
+    pop.querySelectorAll('[data-pl-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const added = storage.toggleVideoInPlaylist(btn.dataset.plId, video.id);
+        renderList();
+        showToast(added ? 'Saved to playlist' : 'Removed from playlist');
       });
     });
-    dlg.querySelector('#yt-save-pl-new-btn')?.addEventListener('click', () => {
+
+    pop.querySelector('#yt-save-pl-new-btn')?.addEventListener('click', () => {
       showCreate = true;
       renderList();
-      dlg.querySelector('#yt-new-pl-name')?.focus();
+      pop.querySelector('#yt-new-pl-name')?.focus();
     });
-    dlg.querySelector('#yt-new-pl-cancel')?.addEventListener('click', () => {
+
+    pop.querySelector('#yt-new-pl-cancel')?.addEventListener('click', () => {
       showCreate = false;
       renderList();
     });
-    dlg.querySelector('#yt-save-pl-form')?.addEventListener('submit', (e) => {
+
+    pop.querySelector('#yt-save-pl-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = dlg.querySelector('#yt-new-pl-name').value.trim();
-      const vis = dlg.querySelector('#yt-new-pl-vis').value;
+      const name = pop.querySelector('#yt-new-pl-name').value.trim();
+      const vis = pop.querySelector('#yt-new-pl-vis').value;
       if (!name) return;
       storage.createCustomPlaylist(name, vis, video.id);
       showCreate = false;
@@ -1467,13 +1499,22 @@ function openSaveToPlaylistModal() {
     });
   };
 
-  document.body.append(dlg);
-  dlg.addEventListener('click', (e) => {
-    if (e.target === dlg) dlg.close();
-  });
-  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(pop);
   renderList();
-  dlg.showModal();
+
+  if (anchorBtn) {
+    const r = anchorBtn.getBoundingClientRect();
+    const pRect = pop.getBoundingClientRect();
+    const left = Math.max(8, Math.min(window.innerWidth - pRect.width - 12, r.right - pRect.width));
+    const top = Math.max(8, r.top - pRect.height - 10);
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }
+
+  setTimeout(() => {
+    document.addEventListener('pointerdown', onOutside, true);
+    document.addEventListener('keydown', onEsc);
+  }, 0);
 }
 
 const renderMeta = () => {
@@ -1591,7 +1632,10 @@ const renderMeta = () => {
   metaEl.querySelector('#w-ask-btn').addEventListener('click', () => {
     showToast('Ask assistant requires an online connection');
   });
-  metaEl.querySelector('#w-save-btn').addEventListener('click', () => openSaveToPlaylistModal());
+  metaEl.querySelector('#w-save-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    openSaveToPlaylistModal(e.currentTarget);
+  });
   const wmBtn = metaEl.querySelector('#w-more-btn');
   const wmMenu = metaEl.querySelector('#w-more-menu');
   wmBtn.addEventListener('click', (e) => { e.stopPropagation(); wmMenu.hidden = !wmMenu.hidden; });
@@ -2149,7 +2193,7 @@ renderUpNext();
         previewVideoEl.load?.();
       }
       document.getElementById('yt-share-dialog')?.remove();
-      document.getElementById('yt-save-pl-dialog')?.remove();
+      document.getElementById('yt-save-pl-popover')?.remove();
       document.body.classList.remove('watch-page', 'theatre-mode');
     },
   };
