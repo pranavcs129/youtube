@@ -2409,3 +2409,8 @@ body.theatre-mode .watch-layout {
   width: 28px;
   height: 28px;
 }
+
+#p-autoplay.is-off {
+  opacity: 0.45;
+  transition: opacity 140ms ease;
+}

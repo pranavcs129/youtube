@@ -1,376 +1,46 @@
 /**
- * Movies & TV destination page dataset built from our existing local
- * cinema features, music films, trailers, Shorts posters, and studio channels.
+ * Movies & TV destination page dataset derived dynamically from `videos`.
  */
 
-export const moviesHeroSlides = [
-  {
-    id: 'vaanam-1998-teaser',
-    title: 'Vaanam 1998',
-    channel: 'Kaveri Pictures',
-    rating: 'U/A13+',
-    synopsis:
-      'Set on rain-swept Madras streets in 1998, a brass composer and a veteran detective cross paths over one final score...',
-    ctaLabel: 'Watch now',
-    thumbnail: './assets/thumbnails/v-10.jpg',
-  },
-  {
-    id: 'kaattirulil-maayan',
-    title: 'Maayan — Chapter I',
-    channel: 'Deccan Sound South',
-    rating: 'U/A16+',
-    synopsis:
-      'Haunting folk percussion collides with neo-noir suspense when a temple custodian unearths an ancient musical cipher...',
-    ctaLabel: 'Watch now',
-    thumbnail: './assets/thumbnails/v-06.jpg',
-  },
-  {
-    id: 'athimanoharam-trailer',
-    title: 'Athimanoharam',
-    channel: 'Melodi Malayalam',
-    rating: 'U',
-    synopsis:
-      'Across quiet coastal courtrooms and monsoon towns, an ordinary clerk discovers how much one honest note can change...',
-    ctaLabel: 'Watch now',
-    thumbnail: './assets/thumbnails/v-07.jpg',
-  },
-  {
-    id: 'alaakaa-nightfall',
-    title: 'Alaakaa Nightfall (Concert Film)',
-    channel: 'Tala Music',
-    rating: 'U',
-    synopsis:
-      'A dazzling 4K musical motion picture capturing Tamil cinema’s grandest temple festival night and symphonic stage encore...',
-    ctaLabel: 'Sign up',
-    thumbnail: './assets/thumbnails/v-01.jpg',
-  },
-];
+import { videos } from './videos.js';
+import { channelDirectory } from './channels.js';
 
-export const primetimeChannels = [
-  {
-    id: 'kaveri-pictures',
-    name: 'Kaveri Pictures',
-    avatar: './assets/avatars/ch-kaveri.svg',
-    action: 'Try now',
-  },
-  {
-    id: 'melodi-malayalam',
-    name: 'Melodi Malayalam',
-    avatar: './assets/avatars/ch-melodi.svg',
-    action: 'Try now',
-  },
-  {
-    id: 'deccan-sound',
-    name: 'Deccan Sound South',
-    avatar: './assets/avatars/ch-deccan.svg',
-    action: 'Try now',
-  },
-  {
-    id: 'tala-music',
-    name: 'Tala Music Cinema',
-    avatar: './assets/avatars/ch-tala.svg',
-    action: 'Try now',
-  },
-  {
-    id: 'indigo-records',
-    name: 'Indigo Stage Films',
-    avatar: './assets/avatars/ch-indigo.svg',
-    action: 'Try now',
-  },
-  {
-    id: 'framecut-media',
-    name: 'Framecut Originals',
-    avatar: './assets/avatars/ch-framecut.svg',
-    action: 'Try now',
-  },
-];
+const movieVideos = videos.filter((v) =>
+  Array.isArray(v.categories) && v.categories.some((c) => /trailers|thrillers|cinema|movies/i.test(c)),
+);
 
-export const movieShelves = [
-  {
-    id: 'primetime-for-you',
-    title: 'Primetime movies for you',
-    hasViewAll: false,
-    items: [
-      {
-        id: 'vaanam-1998-teaser',
-        title: 'Vaanam 1998',
-        genre: 'Drama • 2026',
-        duration: '2:18:40',
-        offer: 'Buy or rent',
-        rating: 'U/A13+',
-        poster: './assets/thumbnails/v-10.jpg',
-      },
-      {
-        id: 'kaattirulil-maayan',
-        title: 'Maayan: Chapter I',
-        genre: 'Action and adventure • 2026',
-        duration: '2:38:11',
-        offer: 'Try now',
-        rating: 'U/A',
-        poster: './assets/thumbnails/v-06.jpg',
-      },
-      {
-        id: 'athimanoharam-trailer',
-        title: 'Athimanoharam',
-        genre: 'Drama • 2026',
-        duration: '2:21:16',
-        offer: 'Buy',
-        rating: 'U',
-        poster: './assets/thumbnails/v-07.jpg',
-      },
-      {
-        id: 'eclipse-protocol-explained',
-        title: 'Eclipse Protocol',
-        genre: 'Mystery and suspense • 2026',
-        duration: '1:54:29',
-        offer: 'Buy or rent',
-        rating: 'U/A16+',
-        poster: './assets/thumbnails/v-05.jpg',
-      },
-      {
-        id: 'short-armor-build',
-        title: 'Forgeborne Chronicles',
-        genre: 'Action and adventure • 2026',
-        duration: '2:09:15',
-        offer: 'Buy or rent',
-        rating: 'U/A16+',
-        poster: './assets/shorts/s-03.jpg',
-      },
-      {
-        id: 'alaakaa-nightfall',
-        title: 'Alaakaa Nightfall (Feature)',
-        genre: 'Musical cinema • 2026',
-        duration: '1:49:12',
-        offer: 'Buy or rent',
-        rating: 'U',
-        poster: './assets/thumbnails/v-01.jpg',
-      },
-    ],
-  },
-  {
-    id: 'action-adventure',
-    title: 'Action and adventure',
-    hasViewAll: false,
-    items: [
-      {
-        id: 'short-armor-build',
-        title: 'Forgeborne: Brand New Day',
-        genre: 'Action and adventure • 2026',
-        duration: '2:25:01',
-        offer: 'Buy or rent',
-        rating: 'U/A13+',
-        poster: './assets/shorts/s-03.jpg',
-      },
-      {
-        id: 'kaattirulil-maayan',
-        title: 'Maayan: The Night Watch',
-        genre: 'Action and adventure • 2026',
-        duration: '2:24:04',
-        offer: 'Buy',
-        rating: 'A',
-        poster: './assets/thumbnails/v-06.jpg',
-      },
-      {
-        id: 'retro-train-sim',
-        title: 'Coastal Express 1984',
-        genre: 'Action and adventure • 2025',
-        duration: '1:48:56',
-        offer: 'Buy or rent',
-        rating: 'U/A13+',
-        poster: './assets/thumbnails/v-09.jpg',
-      },
-      {
-        id: 'vaanam-1998-teaser',
-        title: 'Vaanam: Road to Midnight',
-        genre: 'Action and adventure • 2025',
-        duration: '1:29:15',
-        offer: 'Buy or rent',
-        rating: 'U/A16+',
-        poster: './assets/thumbnails/v-10.jpg',
-      },
-      {
-        id: 'short-tram-rain',
-        title: '2 AM Tram Fighter',
-        genre: 'Action and adventure • 2026',
-        duration: '1:59:05',
-        offer: 'Buy or rent',
-        rating: 'U/A16+',
-        poster: './assets/shorts/s-06.jpg',
-      },
-      {
-        id: 'quadrillion-carrots',
-        title: 'Voxel Knight Quest',
-        genre: 'Family adventure • 2026',
-        duration: '1:56:28',
-        offer: 'Buy or rent',
-        rating: 'U',
-        poster: './assets/thumbnails/v-02.jpg',
-      },
-    ],
-  },
-  {
-    id: 'top-selling',
-    title: 'Top selling',
-    hasViewAll: true,
-    items: [
-      {
-        id: 'midnight-terrace-unplugged',
-        title: 'Midnight Terrace (The Film)',
-        genre: 'Musical drama • 2026',
-        duration: '2:12:40',
-        offer: 'Buy or rent',
-        rating: 'U',
-        poster: './assets/thumbnails/v-11.jpg',
-      },
-      {
-        id: 'alaakaa-nightfall',
-        title: 'Alaakaa Nightfall 4K Cut',
-        genre: 'Indian cinema • 2026',
-        duration: '2:04:12',
-        offer: 'Buy or rent',
-        rating: 'U',
-        poster: './assets/thumbnails/v-01.jpg',
-      },
-      {
-        id: 'short-lighting-test',
-        title: 'Red Carpet Premiere',
-        genre: 'Drama • 2026',
-        duration: '1:52:37',
-        offer: 'Buy or rent',
-        rating: 'U/A16+',
-        poster: './assets/shorts/s-01.jpg',
-      },
-      {
-        id: 'short-uk-acoustic',
-        title: 'The Acoustic Stage',
-        genre: 'Music documentary • 2026',
-        duration: '1:41:22',
-        offer: 'Buy or rent',
-        rating: 'U',
-        poster: './assets/shorts/s-04.jpg',
-      },
-      {
-        id: 'mix-her-acoustic',
-        title: 'Til I Found Her',
-        genre: 'Romance and music • 2025',
-        duration: '2:02:40',
-        offer: 'Buy or rent',
-        rating: 'U/A13+',
-        poster: './assets/thumbnails/v-04.jpg',
-      },
-      {
-        id: 'short-titanium-sling',
-        title: 'Festival of Lights 2026',
-        genre: 'Musical feature • 2026',
-        duration: '2:16:57',
-        offer: 'Buy or rent',
-        rating: 'U',
-        poster: './assets/shorts/s-05.jpg',
-      },
-    ],
-  },
-  {
-    id: 'horror-suspense',
-    title: 'Mystery and suspense',
-    hasViewAll: false,
-    items: [
-      {
-        id: 'eclipse-protocol-explained',
-        title: 'Eclipse Protocol',
-        genre: 'Mystery and suspense • 2026',
-        duration: '1:50:45',
-        offer: 'Buy or rent',
-        rating: 'A',
-        poster: './assets/thumbnails/v-05.jpg',
-      },
-      {
-        id: 'kaattirulil-maayan',
-        title: 'Kaattirulil: Dark Sanctum',
-        genre: 'Mystery and suspense • 2026',
-        duration: '2:14:30',
-        offer: 'Buy or rent',
-        rating: 'U/A16+',
-        poster: './assets/thumbnails/v-06.jpg',
-      },
-      {
-        id: 'mix-late-night-lofi',
-        title: 'The Rainy Window Watcher',
-        genre: 'Thriller • 2025',
-        duration: '1:45:07',
-        offer: 'Buy or rent',
-        rating: 'A',
-        poster: './assets/thumbnails/v-12.jpg',
-      },
-      {
-        id: 'micro-fab-lab',
-        title: 'Cleanroom Zero',
-        genre: 'Sci-fi thriller • 2026',
-        duration: '1:48:56',
-        offer: 'Buy or rent',
-        rating: 'U/A',
-        poster: './assets/thumbnails/v-08.jpg',
-      },
-      {
-        id: 'short-tram-rain',
-        title: '2 AM City Ghostline',
-        genre: 'Mystery • 2026',
-        duration: '2:08:29',
-        offer: 'Buy or rent',
-        rating: 'A',
-        poster: './assets/shorts/s-06.jpg',
-      },
-    ],
-  },
-];
+export const moviesHeroSlides = movieVideos.slice(0, 5).map((v) => ({
+  id: v.id,
+  title: v.title,
+  channel: v.channelName,
+  rating: 'U/A13+',
+  synopsis: `${v.channelName} • ${v.views || '0'} views • ${v.uploadedAt || 'Recently uploaded'}`,
+  ctaLabel: 'Watch now',
+  thumbnail: v.thumbnail,
+}));
 
-export const liveMovieStreams = [
-  {
-    id: 'alaakaa-nightfall',
-    title: 'LIVE PREMIERE: Alaakaa Nightfall 4K Symphonic Concert Film',
-    channelId: 'tala-music',
-    channelName: 'Tala Music',
-    verified: true,
-    avatars: ['./assets/avatars/ch-tala.svg'],
-    thumbnail: './assets/thumbnails/v-01.jpg',
-    duration: 'LIVE',
-    badgeType: 'live',
-    views: '14k watching',
-    uploadedAt: '',
-    isLive: true,
-    hideLeftLivePill: true,
-    ambientColor: 'rgba(130, 56, 48, 0.28)',
-  },
-  {
-    id: 'vaanam-1998-teaser',
-    title: '24/7 Classic Tamil & Malayalam Cinema Restorations Marathon',
-    channelId: 'kaveri-pictures',
-    channelName: 'Kaveri Pictures',
-    verified: true,
-    avatars: ['./assets/avatars/ch-kaveri.svg'],
-    thumbnail: './assets/thumbnails/v-10.jpg',
-    duration: 'LIVE',
-    badgeType: 'live',
-    views: '8.2k watching',
-    uploadedAt: '',
-    isLive: true,
-    hideLeftLivePill: true,
-    ambientColor: 'rgba(146, 78, 36, 0.26)',
-  },
-  {
-    id: 'athimanoharam-trailer',
-    title: 'Malayalam Film Festival — Directors Cut & Soundtrack Spotlight',
-    channelId: 'melodi-malayalam',
-    channelName: 'Melodi Malayalam',
-    verified: true,
-    avatars: ['./assets/avatars/ch-melodi.svg'],
-    thumbnail: './assets/thumbnails/v-07.jpg',
-    duration: 'LIVE',
-    badgeType: 'live',
-    views: '5.1k watching',
-    uploadedAt: '',
-    isLive: true,
-    hideLeftLivePill: true,
-    ambientColor: 'rgba(138, 102, 58, 0.26)',
-  },
-];
+export const primetimeChannels = channelDirectory.map((ch) => ({
+  id: ch.id,
+  name: ch.name,
+  avatar: ch.avatar,
+}));
 
+export const movieShelves = movieVideos.length
+  ? [
+      {
+        id: 'trailers-and-features',
+        title: 'Trailers & Featured',
+        items: movieVideos.map((v) => ({
+          id: v.id,
+          title: v.title,
+          channelId: v.channelId,
+          channelName: v.channelName,
+          duration: v.duration,
+          thumbnail: v.thumbnail,
+          badgeText: v.uploadedAt || '',
+        })),
+      },
+    ]
+  : [];
+
+export const liveMovieStreams = [];

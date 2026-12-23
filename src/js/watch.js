@@ -444,12 +444,26 @@ if (realVideoEl) {
     bufferedEl.style.width = `${Math.min(100, (end / totalSec) * 100)}%`;
   }, { signal });
 
+  const triggerAutoplayNext = () => {
+    if (!playerState.autoplayOn || playerState.sleepTimer === 'end') return;
+    if (activePlaylist && activePlaylist.items.length > 1) {
+      goToPlaylistOffset(1);
+      return;
+    }
+    const nextVid = videos.find((v) => v.id !== video.id);
+    if (nextVid) {
+      navigate(`./watch.html?v=${encodeURIComponent(nextVid.id)}`);
+    }
+  };
+
   realVideoEl.addEventListener('ended', () => {
     setPlaying(false, { flash: false });
     if (playerState.sleepTimer === 'end') {
       playerState.sleepTimer = 'Off';
       showToast('Sleep timer paused playback at end of video');
+      return;
     }
+    triggerAutoplayNext();
   }, { signal });
 
   realVideoEl.addEventListener('error', () => {
@@ -480,6 +494,8 @@ const restartPlayInterval = () => {
       if (playerState.sleepTimer === 'end') {
         playerState.sleepTimer = 'Off';
         showToast('Sleep timer paused playback at end of video');
+      } else {
+        triggerAutoplayNext();
       }
     }
     syncProgress();
@@ -628,8 +644,18 @@ document.getElementById('p-chapter').addEventListener('click', () => {
   renderChaptersPanel();
 });
 
-document.getElementById('p-autoplay').addEventListener('click', () => {
+const autoplayBtn = document.getElementById('p-autoplay');
+const syncAutoplayUi = () => {
+  autoplayBtn.classList.toggle('is-off', !playerState.autoplayOn);
+  autoplayBtn.setAttribute('aria-pressed', String(playerState.autoplayOn));
+  autoplayBtn.setAttribute('data-tooltip', playerState.autoplayOn ? 'Autoplay is on' : 'Autoplay is off');
+};
+syncAutoplayUi();
+
+autoplayBtn.addEventListener('click', () => {
   playerState.autoplayOn = !playerState.autoplayOn;
+  appState.player.autoplay = playerState.autoplayOn;
+  syncAutoplayUi();
   showToast(`Auto-play is ${playerState.autoplayOn ? 'on' : 'off'}`);
 });
 
