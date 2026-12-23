@@ -385,12 +385,11 @@ let controlsIdleTimer = 0;
 function showPlayerControls() {
   playerShell.classList.remove('is-controls-hidden');
   clearTimeout(controlsIdleTimer);
-  const settingsOpen = !playerShell.querySelector('#p-settings-menu')?.hidden;
+  const settingsOpen = Boolean(playerState.settingsOpen);
   const isPlaying = playerShell.classList.contains('is-playing');
   if (isPlaying && !settingsOpen) {
     controlsIdleTimer = window.setTimeout(() => {
-      const stillOpen = !playerShell.querySelector('#p-settings-menu')?.hidden;
-      if (playerShell.classList.contains('is-playing') && !stillOpen) {
+      if (playerShell.classList.contains('is-playing') && !playerState.settingsOpen) {
         playerShell.classList.add('is-controls-hidden');
       }
     }, 2600);
@@ -403,8 +402,7 @@ playerShell.addEventListener('touchstart', showPlayerControls, { passive: true }
 playerShell.addEventListener('keydown', showPlayerControls);
 playerShell.addEventListener('mouseleave', () => {
   clearTimeout(controlsIdleTimer);
-  const settingsOpen = !playerShell.querySelector('#p-settings-menu')?.hidden;
-  if (playerShell.classList.contains('is-playing') && !settingsOpen) {
+  if (playerShell.classList.contains('is-playing') && !playerState.settingsOpen) {
     playerShell.classList.add('is-controls-hidden');
   }
 });
